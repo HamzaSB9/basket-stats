@@ -1,0 +1,36 @@
+{
+  "name": "basket-stats",
+  "version": "1.0.0",
+  "description": "Stats de basket d un joueur, match par match (PWA hors ligne)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HamzaSB9/basket-stats.git"
+  },
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/HamzaSB9/basket-stats/issues"
+  },
+  "homepage": "https://github.com/HamzaSB9/basket-stats#readme",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^0.21.2",
+    "vitest": "^2.1.9"
+  },
+  "private": true,
+  "type": "module"
+}
