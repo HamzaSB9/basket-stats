@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from '../Icon';
 
 interface Props {
   title: string;
@@ -16,9 +17,9 @@ export function MinutesSheet({ title, max, initial, onSave, onCancel }: Props) {
       <div className="sheet" onClick={(e) => e.stopPropagation()}>
         <h2>{title}</h2>
         <div className="stepper">
-          <button className="secondary" onClick={() => set(v - 1)} aria-label="Moins">−</button>
+          <button className="secondary" onClick={() => set(v - 1)} aria-label="Moins"><Icon name="minus" size={30} /></button>
           <div className="stepper-value"><span className="big">{v}</span> <span className="muted">/ {max} min</span></div>
-          <button className="secondary" onClick={() => set(v + 1)} aria-label="Plus">+</button>
+          <button className="secondary" onClick={() => set(v + 1)} aria-label="Plus"><Icon name="plus" size={30} /></button>
         </div>
         <div className="chips">
           <button className="chip" onClick={() => set(0)}>Pas joué</button>

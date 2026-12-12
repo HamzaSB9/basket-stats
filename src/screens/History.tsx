@@ -4,6 +4,7 @@ import { deleteMatch, updateMatch, useData } from '../store';
 import {
   fga, fgm, fmtPct, matchLine, periodLines, result, seasonOf, seasonSummary, type Line,
 } from '../stats';
+import { BackButton, Icon } from '../Icon';
 import { go } from '../router';
 import { MinutesSheet } from './MinutesSheet';
 import { Chart } from './Chart';
@@ -114,7 +115,7 @@ export function MatchDetail({ match }: { match: Match }) {
   return (
     <div className="page">
       <header className="bar">
-        <button className="ghost" onClick={() => go('')}>‹</button>
+        <BackButton onClick={() => go('')} />
         <h1>{match.home ? 'vs' : '@'} {match.opponent}</h1>
       </header>
       <p className="muted">{fmtDate(match.date)} · {MATCH_TYPE_LABELS[match.type]} · {match.home ? 'Domicile' : 'Extérieur'} <ResultBadge m={match} /></p>
@@ -144,7 +145,7 @@ export function MatchDetail({ match }: { match: Match }) {
       <div className="chips">
         {periods.map((_, q) => (
           <button key={q} className="chip" onClick={() => setEditQ(q)}>
-            {periodLabel(q)} : {match.minutes[q] ?? '?'} min ✎
+            {periodLabel(q)} : {match.minutes[q] ?? '?'} min <Icon name="edit" size={16} />
           </button>
         ))}
       </div>

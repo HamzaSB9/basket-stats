@@ -39,9 +39,9 @@ export interface Settings {
 }
 
 export const EVENT_LABELS: Record<EventType, string> = {
-  '2M': '2 pts ✓', '2X': '2 pts ✗',
-  '3M': '3 pts ✓', '3X': '3 pts ✗',
-  FTM: 'LF ✓', FTX: 'LF ✗',
+  '2M': '2 pts réussi', '2X': '2 pts raté',
+  '3M': '3 pts réussi', '3X': '3 pts raté',
+  FTM: 'LF réussi', FTX: 'LF raté',
   OREB: 'Rebond off.', DREB: 'Rebond déf.',
   AST: 'Passe déc.', STL: 'Interception', BLK: 'Contre',
   TOV: 'Balle perdue', PF: 'Faute',

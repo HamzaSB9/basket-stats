@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { MATCH_TYPE_LABELS, uid, type Match, type MatchType } from '../model';
 import { saveMatch, updateMatch, useData } from '../store';
+import { BackButton } from '../Icon';
 import { go, replace } from '../router';
 
 function today(): string {
@@ -38,7 +39,7 @@ export function NewMatch() {
   return (
     <div className="page">
       <header className="bar">
-        <button className="ghost" onClick={() => go('')}>‹</button>
+        <BackButton onClick={() => go('')} />
         <h1>Nouveau match</h1>
       </header>
       <label className="field">
@@ -67,6 +68,7 @@ export function NewMatch() {
       <button className="primary wide big-btn" disabled={!opponent.trim() || !date} onClick={start}>
         Démarrer le match
       </button>
+      {!opponent.trim() && <p className="muted small center">Indique l'adversaire pour démarrer.</p>}
     </div>
   );
 }
@@ -103,7 +105,7 @@ export function EndMatch({ match }: { match: Match }) {
   return (
     <div className="page">
       <header className="bar">
-        <button className="ghost" onClick={() => history.back()}>‹</button>
+        <BackButton onClick={() => history.back()} />
         <h1>{wasLive ? 'Fin du match' : 'Modifier le match'}</h1>
       </header>
       {!wasLive && (
