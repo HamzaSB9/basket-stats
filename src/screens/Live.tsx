@@ -7,12 +7,17 @@ import { updateMatch } from '../store';
 import { lineFromEvents, matchLine } from '../stats';
 import { go } from '../router';
 import { MinutesSheet } from './MinutesSheet';
+import { BackButton, Icon } from '../Icon';
 
 const SHOTS: EventType[] = ['2M', '2X', '3M', '3X', 'FTM', 'FTX'];
 const OTHERS: EventType[] = ['OREB', 'DREB', 'AST', 'STL', 'BLK', 'TOV', 'PF'];
+const SHOT_VALUE: Partial<Record<EventType, string>> = {
+  '2M': '2 pts', '2X': '2 pts', '3M': '3 pts', '3X': '3 pts', FTM: 'Lancer franc', FTX: 'Lancer franc',
+};
 
 /** Above this many fouls the counter turns orange (5 = exclusion in FIBA). */
 const FOUL_WARNING = 4;
+const FOUL_OUT = 5;
 
 function haptic() {
   // Android only: iOS Safari has no Vibration API, the visual flash covers it.
@@ -76,25 +81,39 @@ export function Live({ match }: { match: Match }) {
         className={`stat ${cls}${isFlash ? ' flash' : ''}`}
         onClick={() => tap(type)}
       >
-        {EVENT_LABELS[type]}
+        {SHOT_VALUE[type] ? (
+          <>
+            <span className="stat-main">{SHOT_VALUE[type]}</span>
+            <span className="stat-sub">
+              <Icon name={type.endsWith('M') ? 'check' : 'cross'} size={18} />
+              {type.endsWith('M') ? 'Réussi' : 'Raté'}
+            </span>
+          </>
+        ) : EVENT_LABELS[type]}
       </button>
     );
   }
 
+  const last = match.events[match.events.length - 1];
+
   return (
     <div className="live">
       <header className="live-head">
-        <button className="ghost" onClick={() => go('')} aria-label="Accueil">‹</button>
+        <BackButton onClick={() => go('')} label="Accueil" />
         <div className="live-title">
-          <div className="muted small">{match.home ? 'vs' : '@'} {match.opponent}</div>
           <div className="period">{periodLabel(q)}</div>
+          <div className="muted small">{match.home ? 'vs' : '@'} {match.opponent}</div>
         </div>
-        <div className="live-score">
-          <div><span className="big">{line.pts}</span><span className="muted small"> pts</span></div>
-          <div className="muted small">{periodLabel(q)} : {qPts} pts</div>
+        <div className="live-score" aria-label={`${line.pts} points, dont ${qPts} en ${periodLabel(q)}`}>
+          <div className="live-num">{line.pts}<span className="unit">pts</span></div>
+          <div className="muted small">{qPts} en {periodLabel(q)}</div>
         </div>
-        <div className={`fouls${line.pf >= FOUL_WARNING ? ' warn' : ''}`}>
-          <span className="big">{line.pf}</span><span className="small"> F</span>
+        <div
+          className={`fouls${line.pf >= FOUL_OUT ? ' out' : line.pf >= FOUL_WARNING ? ' warn' : ''}`}
+          aria-label={`${line.pf} fautes`}
+        >
+          <div className="live-num">{line.pf}</div>
+          <div className="small">{line.pf >= FOUL_OUT ? 'exclu' : line.pf > 1 ? 'fautes' : 'faute'}</div>
         </div>
       </header>
 
@@ -106,9 +125,18 @@ export function Live({ match }: { match: Match }) {
       </section>
 
       <footer className="live-foot">
-        <button className="secondary" onClick={undo} disabled={!match.events.length}>↶ Annuler</button>
-        <button className="secondary" onClick={() => setShowLog(true)}>Journal ({match.events.length})</button>
-        <button className="primary" onClick={() => setSheet('minutes')}>Fin {periodLabel(q)}</button>
+        <button className="secondary undo" onClick={undo} disabled={!last}>
+          <Icon name="undo" />
+          <span className="undo-text">
+            <span>Annuler</span>
+            <span className="undo-last">{last ? EVENT_LABELS[last.type] : 'rien à annuler'}</span>
+          </span>
+        </button>
+        <button className="secondary log-btn" onClick={() => setShowLog(true)} aria-label={`Journal, ${match.events.length} actions`}>
+          <span>Journal</span>
+          <span className="undo-last">{match.events.length} action{match.events.length > 1 ? 's' : ''}</span>
+        </button>
+        <button className="end-q" onClick={() => setSheet('minutes')}>Fin {periodLabel(q)}</button>
       </footer>
 
       {showLog && (
@@ -121,7 +149,9 @@ export function Live({ match }: { match: Match }) {
                 <li key={e.id}>
                   <span className="muted">{periodLabel(e.q)}</span>
                   <span className="grow">{EVENT_LABELS[e.type]}</span>
-                  <button className="ghost danger" onClick={() => removeEvent(e.id)} aria-label="Supprimer">✕</button>
+                  <button className="icon-btn danger" onClick={() => removeEvent(e.id)} aria-label={`Supprimer ${EVENT_LABELS[e.type]}`}>
+                    <Icon name="cross" size={20} />
+                  </button>
                 </li>
               ))}
             </ul>

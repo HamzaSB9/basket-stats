@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { exportJson, importJson, updateSettings, useData } from '../store';
+import { BackButton } from '../Icon';
 import { go } from '../router';
 import type { Match } from '../model';
 import { matchLine } from '../stats';
@@ -39,7 +40,7 @@ export function Settings() {
   return (
     <div className="page">
       <header className="bar">
-        <button className="ghost" onClick={() => go('')}>‹</button>
+        <BackButton onClick={() => go('')} />
         <h1>Réglages</h1>
       </header>
       <label className="field">
